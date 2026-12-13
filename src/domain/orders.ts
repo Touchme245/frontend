@@ -40,3 +40,10 @@ export function getNextOrderNumber(orders: Order[]): string {
 export function findOrder(orders: Order[], id: string): Order | undefined {
   return orders.find((order) => order.id === id);
 }
+
+export function sortOrdersNewestFirst(orders: Order[]): Order[] {
+  return [...orders].sort(
+    (first, second) =>
+      Date.parse(second.createdAt) - Date.parse(first.createdAt),
+  );
+}

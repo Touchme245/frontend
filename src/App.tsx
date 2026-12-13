@@ -4,6 +4,8 @@ import { CartPage } from './pages/CartPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { OrderPage } from './pages/OrderPage';
+import { OrdersPage } from './pages/OrdersPage';
 import { ProductPage } from './pages/ProductPage';
 import { RouterProvider, useRouter } from './router/Router';
 
@@ -31,6 +33,10 @@ function AppRoutes() {
     return <CheckoutPage />;
   }
 
+  if (pathname === '/orders') {
+    return <OrdersPage />;
+  }
+
   const productMatch = /^\/product\/([^/]+)\/?$/.exec(pathname);
 
   if (productMatch !== null) {
@@ -39,6 +45,16 @@ function AppRoutes() {
     if (encodedId !== undefined) {
       const productId = decodePathSegment(encodedId);
       return <ProductPage key={productId} productId={productId} />;
+    }
+  }
+
+  const orderMatch = /^\/order\/([^/]+)\/?$/.exec(pathname);
+
+  if (orderMatch !== null) {
+    const encodedId = orderMatch[1];
+
+    if (encodedId !== undefined) {
+      return <OrderPage orderId={decodePathSegment(encodedId)} />;
     }
   }
 

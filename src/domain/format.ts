@@ -1,3 +1,5 @@
+import type { DeliveryMethod } from './types';
+
 const rubleFormatter = new Intl.NumberFormat('ru-RU', {
   maximumFractionDigits: 0,
 });
@@ -26,6 +28,10 @@ export function formatDate(isoDate: string): string {
   }
 
   return dateFormatter.format(date);
+}
+
+export function formatDelivery(method: DeliveryMethod): string {
+  return method === 'pickup' ? 'Самовывоз' : 'Доставка';
 }
 
 export function pluralizePositions(count: number): string {

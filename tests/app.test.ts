@@ -25,8 +25,16 @@ import {
   normalizePhone,
   validateCheckout,
 } from '../src/domain/checkout';
-import { formatRubles, pluralizePositions } from '../src/domain/format';
-import { buildOrder, getNextOrderNumber } from '../src/domain/orders';
+import {
+  formatDelivery,
+  formatRubles,
+  pluralizePositions,
+} from '../src/domain/format';
+import {
+  buildOrder,
+  getNextOrderNumber,
+  sortOrdersNewestFirst,
+} from '../src/domain/orders';
 import { getDiscountPercent } from '../src/domain/pricing';
 import type { Book, CartLine, Customer } from '../src/domain/types';
 
@@ -411,4 +419,44 @@ test('фильтрация и сортировка объединяются бе
     ['a', 'b'],
   );
   assert.equal(books[0]?.id, 'a');
+});
+
+test('история заказов сортируется от новых к старым без мутаций', () => {
+  const book = makeBook();
+  const items = buildCartItems(
+    [{ productId: book.id, quantity: 1 }],
+    [book],
+  );
+  const customer: Customer = {
+    name: 'Анна',
+    email: 'anna@example.ru',
+    phone: '+79991234567',
+    delivery: 'pickup',
+  };
+  const older = buildOrder({
+    id: 'older',
+    number: '1001',
+    createdAt: '2026-12-12T10:00:00.000Z',
+    customer,
+    items,
+  });
+  const newer = buildOrder({
+    id: 'newer',
+    number: '1002',
+    createdAt: '2026-12-13T10:00:00.000Z',
+    customer,
+    items,
+  });
+  const orders = [older, newer];
+
+  assert.deepEqual(
+    sortOrdersNewestFirst(orders).map((order) => order.id),
+    ['newer', 'older'],
+  );
+  assert.deepEqual(
+    orders.map((order) => order.id),
+    ['older', 'newer'],
+  );
+  assert.equal(formatDelivery('pickup'), 'Самовывоз');
+  assert.equal(formatDelivery('delivery'), 'Доставка');
 });
