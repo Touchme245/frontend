@@ -1,0 +1,31 @@
+{
+  "name": "polka-bookshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Книжный интернет-магазин «Полка» — клиентское приложение на React и TypeScript",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .ts,.tsx --max-warnings 0",
+    "test": "tsc -p tsconfig.test.json && node --test test-dist/tests/app.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "typescript": "~5.7.2",
+    "vite": "^5.4.11"
+  }
+}
